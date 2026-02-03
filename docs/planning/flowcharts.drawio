@@ -1,6 +1,6 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6" pages="2">
   <diagram name="RTC Read" id="97AZNLmlluXwmzOx73GT">
-    <mxGraphModel dx="169" dy="335" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="835" dy="1093" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -65,13 +65,73 @@
         <mxCell id="S9gif-TyA3AX2lDggMgA-20" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=18;" value="Exit" vertex="1">
           <mxGeometry height="70" width="140" x="426" y="969" as="geometry" />
         </mxCell>
-        <mxCell id="S9gif-TyA3AX2lDggMgA-21" edge="1" parent="1" source="S9gif-TyA3AX2lDggMgA-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="S9gif-TyA3AX2lDggMgA-20">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="S9gif-TyA3AX2lDggMgA-21" edge="1" parent="1" source="S9gif-TyA3AX2lDggMgA-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;fontSize=17;fontStyle=1" target="S9gif-TyA3AX2lDggMgA-20" value="Yes">
+          <mxGeometry relative="1" x="-0.3976" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
-        <mxCell id="S9gif-TyA3AX2lDggMgA-22" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.document2;whiteSpace=wrap;size=0.25;fontSize=20;fontStyle=1;verticalAlign=top;align=left;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Init&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Length of msg. to 1 for Tx, 7 for Rx (reg 0-6)&amp;nbsp;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;UCTR flag to 1 for Tx, 0 for Rx&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;EUSCI Int. vector and ISR defined&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Wait for Tx msg IRQ&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Rx IRQ&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="320" width="210" x="50" y="110" as="geometry" />
+        <mxCell id="S9gif-TyA3AX2lDggMgA-22" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.document2;whiteSpace=wrap;size=0.0939940856383728;fontSize=20;fontStyle=1;verticalAlign=top;align=left;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Init&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Length of msg. to 1 for Tx, 7 for Rx (reg 0-6)&amp;nbsp;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;UCTR flag to 1 for Tx, 0 for Rx&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;EUSCI Int. vector and ISR defined&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Wait for Tx msg IRQ&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Rx IRQ&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;RTC addr. in I2CSA&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="230" x="30" y="110" as="geometry" />
         </mxCell>
         <mxCell id="S9gif-TyA3AX2lDggMgA-23" edge="1" parent="1" source="S9gif-TyA3AX2lDggMgA-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="S9gif-TyA3AX2lDggMgA-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="ZjM_Mw7TwX2gpB-Vj4iz" name="RTC Write">
+    <mxGraphModel dx="1043" dy="1367" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="C04cWWGPTspvVFxGzyiT-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=24;" value="RTC Write&amp;nbsp;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;(I2C) Flowchart&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="370" x="250" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-5" edge="1" parent="1" source="C04cWWGPTspvVFxGzyiT-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="C04cWWGPTspvVFxGzyiT-10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="505" y="190" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-6" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=18;" value="RTC Write" vertex="1">
+          <mxGeometry height="70" width="140" x="435" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-9" edge="1" parent="1" source="C04cWWGPTspvVFxGzyiT-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="C04cWWGPTspvVFxGzyiT-11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="Tx byte&amp;nbsp;" vertex="1">
+          <mxGeometry height="90" width="120" x="449" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="Load next byte" vertex="1">
+          <mxGeometry height="90" width="120" x="449" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-12" edge="1" parent="1" source="C04cWWGPTspvVFxGzyiT-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;fontSize=17;fontStyle=1" target="C04cWWGPTspvVFxGzyiT-10" value="No">
+          <mxGeometry relative="1" x="-0.9124" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="630" y="575" />
+              <mxPoint x="630" y="220" />
+              <mxPoint x="509" y="220" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-13" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontStyle=1;fontSize=18;fillColor=#e1d5e7;strokeColor=#9673a6;" value="Sent all&amp;nbsp;&lt;div&gt;bytes?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="130" x="445" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-14" edge="1" parent="1" source="C04cWWGPTspvVFxGzyiT-11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="C04cWWGPTspvVFxGzyiT-13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-15" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=18;" value="Exit" vertex="1">
+          <mxGeometry height="70" width="140" x="440" y="719" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-16" edge="1" parent="1" source="C04cWWGPTspvVFxGzyiT-13" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;fontSize=16;fontStyle=1" target="C04cWWGPTspvVFxGzyiT-15" value="Yes">
+          <mxGeometry relative="1" x="-0.3173" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-17" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.document2;whiteSpace=wrap;size=0.09999999999999985;fontSize=20;fontStyle=1;verticalAlign=top;align=left;fillColor=#d5e8d4;strokeColor=#82b366;" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Init&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Length of msg. to 7 (reg 0-6)&amp;nbsp;&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Tx data array packed&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;UCTR flag to 1 for Tx&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;EUSCI Int. vector and ISR defined&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Wait for Tx msg IRQ&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;Rx IRQ&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;font-size: 15px;&quot;&gt;RTC addr in I2CSA&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="320" width="210" x="70" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="C04cWWGPTspvVFxGzyiT-18" edge="1" parent="1" source="C04cWWGPTspvVFxGzyiT-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;strokeWidth=3;" target="C04cWWGPTspvVFxGzyiT-6">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>
