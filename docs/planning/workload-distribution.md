@@ -4,20 +4,22 @@ Fill out this markdown file with a short description of what modules each partne
 
 **Griffin Short**
 
-<!-- Short description of subsystems / modules that this partner is primarily responsible for. -->
+Displaying registers and patterns on LED bar. System status indicators and reset.
 
-<!-- List of requirements that this partner is primarily responsible for -->
 Requirements:
 
-- Requirement 1
-- Requirement 3
+- Req. 1-3
+- Req. 13-15
+- Req. 23-28
+- Req. 20-22
 
 **Gabe Story**
 
-<!-- Short description of subsystems / modules that this partner is primarily responsible for. -->
+Interfacing with the RTC through reads and writes via UART to the console. Changing color of 12 segment LED bar. 
 
-<!-- List of requirements that this partner is primarily responsible for -->
+
 Requirements:
 
--
--
+- Req. 4-12
+- Req. 16
+- Req. 17-19
