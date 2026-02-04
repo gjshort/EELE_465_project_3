@@ -1,4 +1,4 @@
-<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6" pages="3">
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6" pages="4">
   <diagram name="RTC Read" id="97AZNLmlluXwmzOx73GT">
     <mxGraphModel dx="872" dy="1093" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
@@ -80,7 +80,7 @@
     </mxGraphModel>
   </diagram>
   <diagram id="ZjM_Mw7TwX2gpB-Vj4iz" name="RTC Write">
-    <mxGraphModel dx="569" dy="713" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="956" dy="1025" grid="1" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -138,12 +138,12 @@
     </mxGraphModel>
   </diagram>
   <diagram id="5CvBaTKxruPPbgzXsPUp" name="LED Bar States">
-    <mxGraphModel dx="627" dy="745" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+    <mxGraphModel dx="1391" dy="1491" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="SiOMwwWR6vjEluKIjXso-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=24;" value="LED Bar State Diagram" vertex="1">
-          <mxGeometry height="30" width="370" x="365" y="10" as="geometry" />
+          <mxGeometry height="30" width="370" x="365" y="30" as="geometry" />
         </mxCell>
         <mxCell id="SiOMwwWR6vjEluKIjXso-23" edge="1" parent="1" source="SiOMwwWR6vjEluKIjXso-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;" target="SiOMwwWR6vjEluKIjXso-19">
           <mxGeometry relative="1" as="geometry" />
@@ -242,10 +242,10 @@
             <mxPoint x="440" y="230" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ob1oHEcp8S4Af4yZDYoZ-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=16;" value="Reset Button = 1&lt;div&gt;or&lt;/div&gt;&lt;div&gt;Mode Button = 1 while &#39;mode&#39; = register&lt;/div&gt;" vertex="1">
+        <mxCell id="ob1oHEcp8S4Af4yZDYoZ-15" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=16;" value="Reset Button pushed&lt;div&gt;or&lt;/div&gt;&lt;div&gt;Mode Button pushed while &#39;mode&#39; = register&lt;/div&gt;" vertex="1">
           <mxGeometry height="70" width="180" x="300" y="235" as="geometry" />
         </mxCell>
-        <mxCell id="ob1oHEcp8S4Af4yZDYoZ-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=16;" value="&lt;div&gt;Mode Button = 1 while &#39;mode&#39; = pattern&lt;/div&gt;" vertex="1">
+        <mxCell id="ob1oHEcp8S4Af4yZDYoZ-16" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=16;" value="&lt;div&gt;Mode Button pushed while &#39;mode&#39; = pattern&lt;/div&gt;" vertex="1">
           <mxGeometry height="70" width="170" x="540" y="210" as="geometry" />
         </mxCell>
         <mxCell id="ob1oHEcp8S4Af4yZDYoZ-18" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;entryX=0;entryY=0;entryDx=0;entryDy=0;strokeWidth=3;dashed=1;dashPattern=8 8;" target="SiOMwwWR6vjEluKIjXso-29" value="">
@@ -257,7 +257,7 @@
             <mxPoint x="480" y="120" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ob1oHEcp8S4Af4yZDYoZ-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=23;" value="&lt;div&gt;Within a mode, the State Button advances the FSM to the next state.&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;The Mode Button toggles the mode and goes to its first state&lt;/div&gt;" vertex="1">
+        <mxCell id="ob1oHEcp8S4Af4yZDYoZ-19" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=23;" value="&lt;div&gt;Within a mode, the State Button advances the FSM to the next state.&lt;/div&gt;&lt;div&gt;(Solid arrows)&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;The Mode Button toggles the mode and goes to its first state&lt;/div&gt;&lt;div&gt;(Dashed arrows)&lt;/div&gt;" vertex="1">
           <mxGeometry height="220" width="270" x="415" y="440" as="geometry" />
         </mxCell>
         <mxCell id="ob1oHEcp8S4Af4yZDYoZ-20" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=7;fontSize=21;" value="Mode = Pattern" vertex="1">
@@ -265,6 +265,71 @@
         </mxCell>
         <mxCell id="ob1oHEcp8S4Af4yZDYoZ-21" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=7;fontSize=21;" value="Mode = Register" vertex="1">
           <mxGeometry height="30" width="370" x="715" y="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="s1_pXmr_Epd9x15hiyL6" name="High Level">
+    <mxGraphModel dx="1177" dy="1262" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="OWbVfpjG252R1GgHVZSZ-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontStyle=1;fontSize=24;" value="High Level Blocks" vertex="1">
+          <mxGeometry height="30" width="370" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- Pattern update: variable change&lt;/span&gt;&lt;/div&gt;&lt;div&gt;- Update time in terminal: flag set&lt;/div&gt;&lt;div&gt;- Heartbeat LED: pin toggle&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="475" x="355" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-21" edge="1" parent="1" source="Po71pY2ob6tmKHU2Q9p4-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;" target="Po71pY2ob6tmKHU2Q9p4-20">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-4" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.stored_data;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=20;" value="I2C" vertex="1">
+          <mxGeometry height="100" width="200" x="45" y="287.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-23" edge="1" parent="1" source="Po71pY2ob6tmKHU2Q9p4-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;" target="Po71pY2ob6tmKHU2Q9p4-22">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-5" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.stored_data;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=20;" value="UART" vertex="1">
+          <mxGeometry height="100" width="200" x="45" y="417.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-16" edge="1" parent="1" source="Po71pY2ob6tmKHU2Q9p4-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;" target="Po71pY2ob6tmKHU2Q9p4-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-6" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.stored_data;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=20;" value="HW Input IRQ&#39;s" vertex="1">
+          <mxGeometry height="100" width="200" x="45" y="545" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-13" edge="1" parent="1" source="Po71pY2ob6tmKHU2Q9p4-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;" target="Po71pY2ob6tmKHU2Q9p4-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-9" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.stored_data;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=20;" value="LED Bar Output" vertex="1">
+          <mxGeometry height="100" width="200" x="40" y="805" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-11" edge="1" parent="1" source="Po71pY2ob6tmKHU2Q9p4-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;" target="Po71pY2ob6tmKHU2Q9p4-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-10" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.stored_data;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=20;" value="Timers" vertex="1">
+          <mxGeometry height="100" width="200" x="45" y="157.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="&lt;div&gt;- Check LED Bar variable to set bar state&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="470" x="360" y="797.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-14" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="&lt;div&gt;- LED bar state/mode/color: variable change&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="475" x="355" y="537.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-19" edge="1" parent="1" source="Po71pY2ob6tmKHU2Q9p4-17" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.93;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;strokeWidth=3;" target="Po71pY2ob6tmKHU2Q9p4-18">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-17" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.stored_data;whiteSpace=wrap;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=20;" value="HW Outputs" vertex="1">
+          <mxGeometry height="100" width="200" x="40" y="677.5" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-18" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="&lt;div&gt;- Check LED bar state to toggle status LED&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="470" x="360" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-20" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- Rx: Check time update flag, read RTC if need&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;- Tx: Check user time input flag, write RTC if need&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="475" x="355" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="Po71pY2ob6tmKHU2Q9p4-22" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=19;fontStyle=1" value="Rx: Read from console, set user time input flag&lt;div&gt;Tx: Check time update flag, Tx to console if need&lt;/div&gt;" vertex="1">
+          <mxGeometry height="115" width="475" x="355" y="410" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
