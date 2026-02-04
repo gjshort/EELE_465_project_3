@@ -14,16 +14,16 @@
           <mxGeometry height="20" width="40" x="730" y="620" as="geometry" />
         </mxCell>
         <mxCell id="cYT2tfgmKC4VGn_gSMA8-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;" value="&lt;font size=&quot;1&quot;&gt;MCU&lt;/font&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="240" y="470" as="geometry" />
+          <mxGeometry height="60" width="120" x="170" y="190" as="geometry" />
         </mxCell>
         <mxCell id="cYT2tfgmKC4VGn_gSMA8-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;" value="&lt;font size=&quot;1&quot;&gt;LED BAR&lt;/font&gt;" vertex="1">
           <mxGeometry height="60" width="120" x="530" y="190" as="geometry" />
         </mxCell>
         <mxCell id="cYT2tfgmKC4VGn_gSMA8-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;" value="&lt;font size=&quot;1&quot;&gt;RTC&lt;/font&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="210" y="190" as="geometry" />
+          <mxGeometry height="60" width="120" x="350" y="190" as="geometry" />
         </mxCell>
         <mxCell id="cYT2tfgmKC4VGn_gSMA8-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;" value="&lt;font size=&quot;1&quot;&gt;Host&lt;/font&gt;&lt;div&gt;&lt;font size=&quot;1&quot;&gt;COmputer&lt;/font&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="60" width="120" x="440" y="470" as="geometry" />
+          <mxGeometry height="60" width="120" x="530" y="430" as="geometry" />
         </mxCell>
         <mxCell id="cYT2tfgmKC4VGn_gSMA8-8" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Heartbeat" vertex="1">
           <mxGeometry height="30" width="60" x="700" y="440" as="geometry" />
@@ -57,6 +57,9 @@
         </mxCell>
         <mxCell id="cYT2tfgmKC4VGn_gSMA8-18" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="LED Color" vertex="1">
           <mxGeometry height="30" width="60" x="120" y="540" as="geometry" />
+        </mxCell>
+        <mxCell id="N0sZV892zl98yNC40KJJ-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;rotation=-90;" value="&lt;font size=&quot;1&quot;&gt;uART&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="120" x="350" y="430" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
