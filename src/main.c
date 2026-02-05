@@ -1,3 +1,11 @@
+/**********************************************************************************************
+/ Author:   Gabe Story
+/ Date:     02.05.2026
+/ Class:    EELE 465 -- Microcontroller App.
+/ Project:  3 -- LED bar, uART, RTC
+/ Purpose:  This is subsytem code to develop the uART to handle writing the time to the RTC
+/*********************************************************************************************/
+
 #include <msp430fr2153.h>
 #include <stdbool.h>
 #include <stdint.h>
