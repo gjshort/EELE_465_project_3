@@ -22,17 +22,17 @@ int main(void)
 
 
 // ------------------------ Interrupt Service Routines ------------------------
-// Toggle heartbeat LED
+// Change LED pattern state
 #pragma vector = TIMER0_B0_VECTOR
 __interrupt void ISR_TB0_CCR0() {
-    P3OUT ^= BIT2;          // Toggle P3.3 LED
+    P3OUT ^= BIT3;          //
     TB0CCTL0 &= ~CCIFG;     //Clear IRQ flag
 }
 
-// Change LED pattern state
+// Toggle heartbeat LED
 #pragma vector = TIMER1_B0_VECTOR
 __interrupt void ISR_TB1_CCR0() {
-    P3OUT ^= BIT3;          // TO BE UPDATED
+    P3OUT ^= BIT2;          // Toggle P3.2 LED
     TB1CCTL0 &= ~CCIFG;     //Clear IRQ flag
 }
 // --------------------- END Interrupt Service Routines ------------------------
