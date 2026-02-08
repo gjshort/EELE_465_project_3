@@ -3,3 +3,7 @@ Timers:
 	- CCR0 for LED pattern period
 - TB1: 1 sec. for heartbeat LED
 	- CCR0 for heartbeat LED
+
+LED Bar:
+- 12 bits for a full display
+- Broken into three nibbles that are cycled through
