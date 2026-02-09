@@ -97,7 +97,7 @@ void init_gpio_timers()
     TB0CTL |= ID__4;            // Divide by 4
     TB0EX0 |= TBIDEX__5;        // Divide by 5
 
-    TB0CCR0 = TB0_500_MS;        // 1 sec. - LED_bar pattern period
+    TB0CCR0 = TB0_1_SEC;        // 1 sec. - LED_bar pattern period
 
     TB0CCTL0 &= ~CCIFG;         //Clear IRQ flag       
     TB0CCTL0 |= CCIE;           //Enable local interrupt
