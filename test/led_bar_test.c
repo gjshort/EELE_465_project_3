@@ -9,8 +9,8 @@ volatile LED_BAR led_bar = {.red = true, .green = false,
                             .seg_ptr = 0};
 
 // Default LED pattern state
-LED_PATTERN led_bar_pattern = { .pattern_num = 0,
-                                .pattern = 0x0AAA };
+LED_PATTERN led_bar_pattern = { .pattern_num = 1,
+                                .pattern = 0x0000 };
 
 volatile bool change_led_bar_seg = false;
 volatile bool update_led_bar_pat_state = false;

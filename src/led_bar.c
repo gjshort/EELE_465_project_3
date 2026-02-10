@@ -172,7 +172,14 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
         led_bar_pattern->pattern ^= 0x0FFF;
         break;
     case 1:
-
+        if(led_bar_pattern->pattern >= 0x0FFF)
+        {
+            led_bar_pattern->pattern = 0x0000;
+        }
+        else
+        {
+            led_bar_pattern->pattern++;
+        }
         break;
     case 2:
 
