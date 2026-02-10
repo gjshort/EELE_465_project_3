@@ -4,8 +4,10 @@
 #include "led_bar.h"
 #include "gpio.h"
 
-LED_BAR led_bar = {true, false, {0b1100, 0b0110, 0b0011}, 0};
-volatile int update_display = 0;
+volatile LED_BAR led_bar = {.red = true, .green = false, 
+                            .seg_data = {0b1100, 0b0110, 0b0011}, 
+                            .seg_ptr = 0};
+volatile bool change_led_bar_seg = false;
 
 int main(void)
 {
@@ -37,14 +39,21 @@ int main(void)
             led_bar.red = true;
             led_bar.green = true;
         }
-        if(update_display == 1)
+        if(change_led_bar_seg == true)
         {
             led_bar_clear_anodes();
             led_bar_set_cathode(&led_bar);
             led_bar_write_anodes(&led_bar);
-            led_bar.seg_ptr++;
-            if(led_bar.seg_ptr > 2) led_bar.seg_ptr = 0;
-            update_display = 0;
+            // Activate next segment on the LED bar
+            if(led_bar.seg_ptr <= 1) 
+            {
+                led_bar.seg_ptr++;
+            }
+            else 
+            {
+                led_bar.seg_ptr = 0;
+            }
+            change_led_bar_seg = false;
         }
     }
 }
@@ -66,6 +75,6 @@ __interrupt void ISR_TB1_CCR0() {
 // Change segment on LED Bar - TB2
 #pragma vector = TIMER2_B0_VECTOR
 __interrupt void ISR_TB2_CCR0() {
-    update_display = 1;
+    change_led_bar_seg = true;
     TB2CCTL0 &= ~CCIFG;     //Clear IRQ flag
 }
