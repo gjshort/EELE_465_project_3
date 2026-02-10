@@ -23,7 +23,7 @@ typedef struct LED_BAR
 void init_led_bar_timer();
 void init_led_bar();
 void led_bar_clear_anodes();
-void led_bar_write_anodes(LED_BAR*);
-void led_bar_set_cathode(LED_BAR*);
+void led_bar_write_anodes(volatile LED_BAR*);
+void led_bar_set_cathode(volatile LED_BAR*);
 
 #endif

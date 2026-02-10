@@ -1,6 +1,7 @@
 #include <msp430fr2153.h>
 #include <stdbool.h>
 #include <stdint.h>
+#include <stddef.h>
 #include "led_bar.h"
 
 // * (P2.7, P2.6, P2.5, P2.4), (P4.7, P4.6, P4.5, P4.4)
@@ -9,20 +10,20 @@
 //   used for 12 seg. LED bar cathodes
 
 const uint16_t TB2_5_MS = 5000;
-const uint16_t LED_BAR_RED_PINS = 0x00F0;
-const uint16_t LED_BAR_GRN_PINS = 0x00F0;
 
 // Red pins occupying upper half of P2
 #define RED_SEL0 P2SEL0
 #define RED_SEL1 P2SEL1
 #define RED_DIR  P2DIR
 #define RED_OUT  P2OUT
+const uint16_t LED_BAR_RED_PINS = 0x00F0;
 
 // Green pins occupying upper half of P4
 #define GRN_SEL0 P4SEL0
 #define GRN_SEL1 P4SEL1
 #define GRN_DIR  P4DIR
 #define GRN_OUT  P4OUT
+const uint16_t LED_BAR_GRN_PINS = 0x00F0;
 
 // Segment cathode enable values
 #define SEG_0_EN 0
@@ -104,8 +105,13 @@ void led_bar_clear_anodes()
  * Updates the red/green anodes with the value to be displayed
  * in seg_data at the index pointed to by seg_ptr.
  */
-void led_bar_write_anodes(LED_BAR *led_bar)
+void led_bar_write_anodes(volatile LED_BAR *led_bar)
 {
+    if(led_bar == NULL)
+    {
+        return;
+    }
+
     if(led_bar->red == true)
     {
         // Move lower nibble of value to upper nibble of xOUT
@@ -122,8 +128,13 @@ void led_bar_write_anodes(LED_BAR *led_bar)
  * by pulling its cathode low.
  * @param led_bar - main's instance of the LED bar
  */
-void led_bar_set_cathode(LED_BAR *led_bar)
+void led_bar_set_cathode(volatile LED_BAR *led_bar)
 {
+    if(led_bar == NULL)
+    {
+        return;
+    }
+
     switch(led_bar->seg_ptr)
     {
     case SEG_0_EN:
