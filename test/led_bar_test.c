@@ -5,9 +5,15 @@
 #include "gpio.h"
 
 volatile LED_BAR led_bar = {.red = true, .green = false, 
-                            .seg_data = {0b1100, 0b0110, 0b0011}, 
+                            .seg_data = {0}, 
                             .seg_ptr = 0};
+
+// Default LED pattern state
+LED_PATTERN led_bar_pattern = { .pattern_num = 0,
+                                .pattern = 0x0AAA };
+
 volatile bool change_led_bar_seg = false;
+volatile bool update_led_bar_pat_state = false;
 
 int main(void)
 {
@@ -39,6 +45,7 @@ int main(void)
             led_bar.red = true;
             led_bar.green = true;
         }
+
         if(change_led_bar_seg == true)
         {
             led_bar_clear_anodes();
@@ -55,13 +62,24 @@ int main(void)
             }
             change_led_bar_seg = false;
         }
+
+        if(update_led_bar_pat_state == true)
+        {
+            // Change pattern state and update LED bar segment data
+            led_bar_change_pat_state(&led_bar_pattern);
+            led_bar.seg_data[0] = (uint8_t)(led_bar_pattern.pattern >> 8);
+            led_bar.seg_data[1] = (uint8_t)(led_bar_pattern.pattern >> 4);
+            led_bar.seg_data[2] = (uint8_t)(led_bar_pattern.pattern);
+            update_led_bar_pat_state = false;
+        }
+
     }
 }
 
 // Change LED pattern state - TB0
 #pragma vector = TIMER0_B0_VECTOR
 __interrupt void ISR_TB0_CCR0() {
-    
+    update_led_bar_pat_state = true;
     TB0CCTL0 &= ~CCIFG;     //Clear IRQ flag
 }
 

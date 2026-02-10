@@ -156,3 +156,38 @@ void led_bar_set_cathode(volatile LED_BAR *led_bar)
         break;
     }
 }
+
+/**
+ * Updates the state of the currently running LED pattern.
+ * @param led_bar_pattern - main's instance of and LED pattern struct
+ *
+ * Depending on the current pattern specified in led_bar_pattern,
+ * the pattern state will be advanced.
+ */
+void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
+{
+    switch(led_bar_pattern->pattern_num)
+    {
+    case 0: // Toggle Bits
+        led_bar_pattern->pattern ^= 0x0FFF;
+        break;
+    case 1:
+
+        break;
+    case 2:
+
+        break;
+    case 3:
+
+        break;
+    case 4:
+
+        break;
+    case 5:
+
+        break;
+    default:
+        break;
+    }
+}
+

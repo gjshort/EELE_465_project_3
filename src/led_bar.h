@@ -8,6 +8,12 @@
 
 extern const uint16_t TB2_1_MS;
 
+typedef struct LED_PATTERN 
+{
+    uint8_t pattern_num;
+    uint16_t pattern;
+} LED_PATTERN;
+
 /**
  * Data structure to hold color and data
  * information about the 12 segment LED bar.
@@ -25,5 +31,6 @@ void init_led_bar();
 void led_bar_clear_anodes();
 void led_bar_write_anodes(volatile LED_BAR*);
 void led_bar_set_cathode(volatile LED_BAR*);
+void led_bar_change_pat_state(LED_PATTERN*);
 
 #endif
