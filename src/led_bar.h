@@ -17,11 +17,12 @@ typedef struct LED_BAR
     bool    red;            // Display color
     bool    green;
     uint8_t seg_data[3];    // Segment data
-    uint8_t seg_ptr;  // Current active segment
+    uint8_t seg_ptr;        // Current active segment
 } LED_BAR;
 
 void init_led_bar_timer();
 void init_led_bar();
+void led_bar_clear_anodes();
 void led_bar_write_anodes(LED_BAR*);
 void led_bar_set_cathode(LED_BAR*);
 

@@ -5,7 +5,7 @@
 #include "gpio.h"
 
 LED_BAR led_bar = {true, false, {0b1100, 0b0110, 0b0011}, 0};
-int update_display = 0;
+volatile int update_display = 0;
 
 int main(void)
 {
@@ -26,51 +26,22 @@ int main(void)
         {
             led_bar.red = true;
             led_bar.green = false;
-            /*
-            P2OUT |= BIT7;
-            P2OUT |= BIT6;
-            P2OUT |= BIT5;
-            P2OUT |= BIT4;
-            P4OUT &= ~BIT7;
-            P4OUT &= ~BIT6;
-            P4OUT &= ~BIT5;
-            P4OUT &= ~BIT4;
-            */
         }
         if((P3IN & BIT6) != 0)  // Turn bar Green
         {
             led_bar.red = false;
             led_bar.green = true;
-            /*
-            P2OUT &= ~BIT7;
-            P2OUT &= ~BIT6;
-            P2OUT &= ~BIT5;
-            P2OUT &= ~BIT4;
-            P4OUT |= BIT7;
-            P4OUT |= BIT6;
-            P4OUT |= BIT5;
-            P4OUT |= BIT4;
-            */
         }
         if((P3IN & BIT7) != 0)  // Turn bar Yellow
         {
             led_bar.red = true;
             led_bar.green = true;
-            /*
-            P2OUT |= BIT7;
-            P2OUT |= BIT6;
-            P2OUT |= BIT5;
-            P2OUT |= BIT4;
-            P4OUT |= BIT7;
-            P4OUT |= BIT6;
-            P4OUT |= BIT5;
-            P4OUT |= BIT4;
-            */
         }
-        if(update_display = 1)
+        if(update_display == 1)
         {
-            led_bar_write_anodes(&led_bar);
+            led_bar_clear_anodes();
             led_bar_set_cathode(&led_bar);
+            led_bar_write_anodes(&led_bar);
             led_bar.seg_ptr++;
             if(led_bar.seg_ptr > 2) led_bar.seg_ptr = 0;
             update_display = 0;
