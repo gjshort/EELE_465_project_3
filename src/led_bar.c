@@ -35,6 +35,12 @@ const uint16_t LED_BAR_GRN_PINS = 0x00F0;
 #define SEG_1_EN 1
 #define SEG_2_EN 2
 
+// LED Pattern macros
+#define PAT_2_MOVE_OUT 0
+#define PAT_2_MOVE_IN  1
+#define PAT_2_EDGES    0x0801
+#define PAT_2_MIDDLE   0x0060
+
 /**
  * Init TB0 and TB2 for use by the LED bar
  */
@@ -189,9 +195,12 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
     switch(led_bar_pattern->pattern_num)
     {
     case 0: // Toggle Bits
+    {
         led_bar_pattern->pattern ^= 0x0FFF;
         break;
-    case 1:
+    }
+    case 1: // Up Counter
+    { 
         if(led_bar_pattern->pattern >= 0x0FFF)
         {
             led_bar_pattern->pattern = 0x0000;
@@ -201,20 +210,51 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
             led_bar_pattern->pattern++;
         }
         break;
-    case 2:
+    }
+    case 2: // Move in/out
+    {
+        if(led_bar_pattern->pattern == PAT_2_EDGES)         // At edge LEDs
+        {
+            led_bar_pattern->pattern_dir = PAT_2_MOVE_IN;   // Change dir to inward
+        }
+        else if(led_bar_pattern->pattern == PAT_2_MIDDLE)   // At middle LEDs
+        {
+            led_bar_pattern->pattern_dir = PAT_2_MOVE_OUT;  // Change dir to outward
+        }
+
+        // Shift bits left and right of middle in opposite directions
+        uint16_t left_bits  = (led_bar_pattern->pattern & 0x0FC0);
+        uint16_t right_bits = (led_bar_pattern->pattern & 0x003F);
+        if(led_bar_pattern->pattern_dir == PAT_2_MOVE_OUT)
+        {
+            left_bits = left_bits << 1;
+            right_bits = right_bits >> 1;
+        }
+        else if(led_bar_pattern->pattern_dir == PAT_2_MOVE_IN)
+        {
+            left_bits = left_bits >> 1;
+            right_bits = right_bits << 1;
+        }
+        led_bar_pattern->pattern = left_bits | right_bits;   // Put left and right bits together
 
         break;
+    }
     case 3:
-
+    {
         break;
+    }
     case 4:
-
+    {
         break;
+    }
     case 5:
-
+    {
         break;
+    }
     default:
+    {
         break;
+    }
     }
 }
 
@@ -242,7 +282,8 @@ void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
         TB0CCR0 = TB0_500_MS;
         break;
     case 2:
-
+        led_bar_pattern->pattern = 0x0060;
+        TB0CCR0 = TB0_500_MS;
         break;
     case 3:
 

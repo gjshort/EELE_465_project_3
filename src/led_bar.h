@@ -16,6 +16,7 @@ extern const uint16_t TB0_250_MS;
 typedef struct LED_PATTERN 
 {
     uint8_t pattern_num;
+    uint8_t pattern_dir;
     uint16_t pattern;
 } LED_PATTERN;
 
