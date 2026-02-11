@@ -11,6 +11,11 @@
 
 const uint16_t TB2_5_MS = 5000;
 
+const uint16_t TB0_1_SEC  = 50000;
+const uint16_t TB0_750_MS = 37500;
+const uint16_t TB0_500_MS = 25000;
+const uint16_t TB0_250_MS = 12500;
+
 // Red pins occupying upper half of P2
 #define RED_SEL0 P2SEL0
 #define RED_SEL1 P2SEL1
@@ -31,12 +36,27 @@ const uint16_t LED_BAR_GRN_PINS = 0x00F0;
 #define SEG_2_EN 2
 
 /**
- * Init TB2 for 5 ms. as the period of time
- * each segment on the LED bar is active.
+ * Init TB0 and TB2 for use by the LED bar
  */
-void init_led_bar_timer()
+void init_led_bar_timers()
 {
+    // --------- TB0 ----------
+    // LED_bar pattern state change time (default 1 sec.)
+    TB0CTL |= TBCLR;            // Clear timers and dividers
+    TB0CTL |= TBSSEL__SMCLK;    // Use SMCLK (1 MHz)
+    TB0CTL |= MC__UP;           // Use UP mode for compares
+
+    TB0CTL |= CNTL_0;           // 16-bit counter
+    TB0CTL |= ID__4;            // Divide by 4
+    TB0EX0 |= TBIDEX__5;        // Divide by 5
+
+    TB0CCR0 = TB0_1_SEC;        // 1 sec. - LED_bar pattern period
+
+    TB0CCTL0 &= ~CCIFG;         //Clear IRQ flag       
+    TB0CCTL0 |= CCIE;           //Enable local interrupt
+
     // --------- TB2 ----------
+    // LED_bar segment change rate
     TB2CTL |= TBCLR;            // Clear timers and dividers
     TB2CTL |= TBSSEL__SMCLK;    // Use SMCLK (1 MHz)
     TB2CTL |= MC__UP;           // Use UP mode for compares
@@ -84,7 +104,7 @@ void init_led_bar()
     P3DIR |= BIT4;
     P3OUT &= ~BIT4;
 
-    init_led_bar_timer();
+    init_led_bar_timers();
 }
 
 /**
@@ -198,3 +218,43 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
     }
 }
 
+void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
+{
+    if(led_bar_pattern->pattern_num >= 5)
+    {
+        led_bar_pattern->pattern_num = 0;
+    }
+    else 
+    {
+        led_bar_pattern->pattern_num++;
+    }
+    
+    TB0CTL &= ~MC__STOP;    // Stop timer while updating CCR
+    //TB0R = 0;               // Reset timer
+    switch(led_bar_pattern->pattern_num)
+    {
+    case 0:
+        led_bar_pattern->pattern = 0x0AAA;
+        TB0CCR0 = TB0_1_SEC;
+        break;
+    case 1:
+        led_bar_pattern->pattern = 0x0000;
+        TB0CCR0 = TB0_500_MS;
+        break;
+    case 2:
+
+        break;
+    case 3:
+
+        break;
+    case 4:
+
+        break;
+    case 5:
+
+        break;
+    default:
+        break;
+    }
+    TB0CTL |= MC__UP;      // Restart timer
+}

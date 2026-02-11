@@ -9,8 +9,8 @@ volatile LED_BAR led_bar = {.red = true, .green = false,
                             .seg_ptr = 0};
 
 // Default LED pattern state
-LED_PATTERN led_bar_pattern = { .pattern_num = 1,
-                                .pattern = 0x0000 };
+LED_PATTERN led_bar_pattern = { .pattern_num = 0,
+                                .pattern = 0x0AAA };
 
 volatile bool change_led_bar_seg = false;
 volatile bool update_led_bar_pat_state = false;
@@ -28,23 +28,33 @@ int main(void)
     PM5CTL0 &= ~LOCKLPM5;
     __enable_interrupt();	//Enable global IRQs
 
+    bool is_pattern_change_button_low = true;
     while(true)
     {
-        if((P3IN & BIT5) != 0)  // Turn bar Red
+        
+        if((P3IN & BIT5) != 0 && is_pattern_change_button_low == true)  // Change pattern number
         {
-            led_bar.red = true;
-            led_bar.green = false;
+            led_bar_change_pattern(&led_bar_pattern);
+            int i;
+            for (i = 0; i < 5000; i++) {}
+            is_pattern_change_button_low = false;
         }
-        if((P3IN & BIT6) != 0)  // Turn bar Green
+        if((P3IN & BIT5) == 0 && is_pattern_change_button_low == false)
         {
-            led_bar.red = false;
-            led_bar.green = true;
+            is_pattern_change_button_low = true;
+            int i;
+            for (i = 0; i < 5000; i++) {}
         }
-        if((P3IN & BIT7) != 0)  // Turn bar Yellow
+        /*
+        if((P3IN & BIT6) != 0)
         {
-            led_bar.red = true;
-            led_bar.green = true;
+            
         }
+        if((P3IN & BIT7) != 0)
+        {
+            
+        }
+        */
 
         if(change_led_bar_seg == true)
         {

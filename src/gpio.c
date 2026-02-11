@@ -1,10 +1,7 @@
 #include <msp430fr2153.h>
 #include "gpio.h"
 
-const uint16_t TB0_1_SEC  = 50000;
-const uint16_t TB0_750_MS = 37500;
-const uint16_t TB0_500_MS = 25000;
-const uint16_t TB0_250_MS = 12500;
+const uint16_t TB1_1_SEC  = 50000;
 
 /**
  * Inits P3.2 as a GPIO output
@@ -87,21 +84,6 @@ void init_bar_color_button()
  */
 void init_gpio_timers()
 {
-    // --------- TB0 ----------
-    // LED_bar pattern state change time (default 1 sec.)
-    TB0CTL |= TBCLR;            // Clear timers and dividers
-    TB0CTL |= TBSSEL__SMCLK;    // Use SMCLK (1 MHz)
-    TB0CTL |= MC__UP;           // Use UP mode for compares
-
-    TB0CTL |= CNTL_0;           // 16-bit counter
-    TB0CTL |= ID__4;            // Divide by 4
-    TB0EX0 |= TBIDEX__5;        // Divide by 5
-
-    TB0CCR0 = TB0_1_SEC;        // 1 sec. - LED_bar pattern period
-
-    TB0CCTL0 &= ~CCIFG;         //Clear IRQ flag       
-    TB0CCTL0 |= CCIE;           //Enable local interrupt
-
     // --------- TB1 ----------
     // 1 sec. duty cycle heartbeat LED
     TB1CTL |= TBCLR;            // Clear timers and dividers
@@ -112,7 +94,7 @@ void init_gpio_timers()
     TB1CTL |= ID__4;            // Divide by 4
     TB1EX0 |= TBIDEX__5;        // Divide by 5
 
-    TB1CCR0 = TB0_1_SEC;        // 1 sec. - Heartbeat LED duty cycle
+    TB1CCR0 = TB1_1_SEC;        // 1 sec. - Heartbeat LED duty cycle
 
     TB1CCTL0 &= ~CCIFG;         //Clear IRQ flag       
     TB1CCTL0 |= CCIE;           //Enable local interrupt
