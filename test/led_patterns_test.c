@@ -68,9 +68,7 @@ int main(void)
         {
             // Change pattern state and update LED bar segment data
             led_bar_change_pat_state(&led_bar_pattern);
-            led_bar.seg_data[0] = (uint8_t)(led_bar_pattern.pattern >> 8);
-            led_bar.seg_data[1] = (uint8_t)(led_bar_pattern.pattern >> 4);
-            led_bar.seg_data[2] = (uint8_t)(led_bar_pattern.pattern);
+            led_bar_pat_to_anodes(&led_bar_pattern, &led_bar);
             update_led_bar_pat_state = false;
         }
 

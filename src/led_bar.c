@@ -187,7 +187,7 @@ void led_bar_set_cathode(volatile LED_BAR *led_bar)
 
 /**
  * Updates the state of the currently running LED pattern.
- * @param led_bar_pattern - main's instance of and LED pattern struct
+ * @param led_bar_pattern - main's instance of an LED pattern struct
  *
  * Depending on the current pattern specified in led_bar_pattern,
  * the pattern state will be advanced.
@@ -263,7 +263,7 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
 /**
  * Advances to the next pattern to be displayed
  * on the led bar.
- * @param led_bar_pattern - main's instance of and LED pattern struct
+ * @param led_bar_pattern - main's instance of an LED pattern struct
  */
 void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
 {
@@ -305,4 +305,20 @@ void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
         break;
     }
     TB0CTL |= MC__UP;      // Restart timer
+}
+
+/**
+ * Writes an LED pattern to the anode data of an LED bar
+ * @param led_bar_pattern - main's instance of an LED pattern struct
+ * @param led_bar         - main's instance of an LED bar
+ * 
+ * Maps bits [11:8] to segment 0
+ * Maps bits [7:4]  to segment 1
+ * Maps bits [3:0]  to segment 2
+ */
+void led_bar_pat_to_anodes(LED_PATTERN *led_bar_pattern, LED_BAR *led_bar)
+{
+    led_bar->seg_data[0] = (uint8_t)(led_bar_pattern->pattern >> 8);
+    led_bar->seg_data[1] = (uint8_t)(led_bar_pattern->pattern >> 4);
+    led_bar->seg_data[2] = (uint8_t)(led_bar_pattern->pattern);
 }
