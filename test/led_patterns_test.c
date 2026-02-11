@@ -46,16 +46,6 @@ int main(void)
             int i;
             for (i = 0; i < 5000; i++) {}
         }
-        /*
-        if((P3IN & BIT6) != 0)
-        {
-            
-        }
-        if((P3IN & BIT7) != 0)
-        {
-            
-        }
-        */
 
         if(change_led_bar_seg == true)
         {

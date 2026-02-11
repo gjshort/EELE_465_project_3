@@ -38,8 +38,10 @@ const uint16_t LED_BAR_GRN_PINS = 0x00F0;
 // LED Pattern macros
 #define PAT_2_MOVE_OUT 0
 #define PAT_2_MOVE_IN  1
-#define PAT_2_EDGES    0x0801
-#define PAT_2_MIDDLE   0x0060
+#define PAT_2_EDGES    0x0801   // xxxx |1000 0000 0001
+#define PAT_2_MIDDLE   0x0060   // xxxx |0000 0110 0000
+#define PAT_2_LEFT     0x0FC0   // xxxx |[oooo oo]xx xxxx
+#define PAT_2_RIGHT    0x003F   // xxxx |xxxx  xx[oo oooo]
 
 /**
  * Init TB0 and TB2 for use by the LED bar
@@ -223,8 +225,8 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
         }
 
         // Shift bits left and right of middle in opposite directions
-        uint16_t left_bits  = (led_bar_pattern->pattern & 0x0FC0);
-        uint16_t right_bits = (led_bar_pattern->pattern & 0x003F);
+        uint16_t left_bits  = (led_bar_pattern->pattern & PAT_2_LEFT);
+        uint16_t right_bits = (led_bar_pattern->pattern & PAT_2_RIGHT);
         if(led_bar_pattern->pattern_dir == PAT_2_MOVE_OUT)
         {
             left_bits = left_bits << 1;
@@ -258,6 +260,11 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
     }
 }
 
+/**
+ * Advances to the next pattern to be displayed
+ * on the led bar.
+ * @param led_bar_pattern - main's instance of and LED pattern struct
+ */
 void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
 {
     if(led_bar_pattern->pattern_num >= 5)
@@ -270,19 +277,19 @@ void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
     }
     
     TB0CTL &= ~MC__STOP;    // Stop timer while updating CCR
-    //TB0R = 0;               // Reset timer
     switch(led_bar_pattern->pattern_num)
     {
     case 0:
-        led_bar_pattern->pattern = 0x0AAA;
+        led_bar_pattern->pattern = 0x0AAA;  // Every other bit = 1
         TB0CCR0 = TB0_1_SEC;
         break;
     case 1:
-        led_bar_pattern->pattern = 0x0000;
+        led_bar_pattern->pattern = 0x0000;  // Start up counter at 0
         TB0CCR0 = TB0_500_MS;
         break;
     case 2:
-        led_bar_pattern->pattern = 0x0060;
+        led_bar_pattern->pattern = PAT_2_MIDDLE;
+        led_bar_pattern->pattern_dir = PAT_2_MOVE_OUT;
         TB0CCR0 = TB0_500_MS;
         break;
     case 3:
