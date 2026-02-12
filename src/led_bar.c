@@ -192,7 +192,7 @@ void led_bar_set_cathode(volatile LED_BAR *led_bar)
  * Depending on the current pattern specified in led_bar_pattern,
  * the pattern state will be advanced.
  */
-void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
+void led_bar_change_pat_state(volatile LED_PATTERN *led_bar_pattern)
 {
     switch(led_bar_pattern->pattern_num)
     {
@@ -265,7 +265,7 @@ void led_bar_change_pat_state(LED_PATTERN *led_bar_pattern)
  * on the led bar.
  * @param led_bar_pattern - main's instance of an LED pattern struct
  */
-void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
+void led_bar_change_pattern(volatile LED_PATTERN* led_bar_pattern)
 {
     if(led_bar_pattern->pattern_num >= 5)
     {
@@ -316,7 +316,7 @@ void led_bar_change_pattern(LED_PATTERN* led_bar_pattern)
  * Maps bits [7:4]  to segment 1
  * Maps bits [3:0]  to segment 2
  */
-void led_bar_pat_to_anodes(LED_PATTERN *led_bar_pattern, LED_BAR *led_bar)
+void led_bar_pat_to_anodes(volatile LED_PATTERN *led_bar_pattern, volatile LED_BAR *led_bar)
 {
     led_bar->seg_data[0] = (uint8_t)(led_bar_pattern->pattern >> 8);
     led_bar->seg_data[1] = (uint8_t)(led_bar_pattern->pattern >> 4);

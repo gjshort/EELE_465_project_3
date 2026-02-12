@@ -37,14 +37,14 @@ int main(void)
         {
             led_bar_change_pattern(&led_bar_pattern);
             int i;
-            for (i = 0; i < 5000; i++) {}
+            for (i = 5000; i > 0; i--) {}
             is_pattern_change_button_low = false;
         }
         if((P3IN & BIT5) == 0 && is_pattern_change_button_low == false)
         {
             is_pattern_change_button_low = true;
             int i;
-            for (i = 0; i < 5000; i++) {}
+            for (i = 5000; i > 0; i--) {}
         }
 
         if(change_led_bar_seg == true)

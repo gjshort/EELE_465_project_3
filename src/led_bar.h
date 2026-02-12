@@ -37,8 +37,8 @@ void init_led_bar();
 void led_bar_clear_anodes();
 void led_bar_write_anodes(volatile LED_BAR*);
 void led_bar_set_cathode(volatile LED_BAR*);
-void led_bar_change_pat_state(LED_PATTERN*);
-void led_bar_change_pattern(LED_PATTERN*);
-void led_bar_pat_to_anodes(LED_PATTERN*, LED_BAR*);
+void led_bar_change_pat_state(volatile LED_PATTERN*);
+void led_bar_change_pattern(volatile LED_PATTERN*);
+void led_bar_pat_to_anodes(volatile LED_PATTERN*, volatile LED_BAR*);
 
 #endif
