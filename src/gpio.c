@@ -78,6 +78,21 @@ void init_bar_color_button()
 }
 
 /**
+ * Inits P1.4 as a GPIO input
+ * Used for a button to change the color 
+ * of the LED_bar.
+ */
+void init_bar_reset_button()
+{
+    P1SEL0 &= ~BIT4;    // Set to Digital IO
+    P1SEL1 &= ~BIT4;
+
+    P1DIR &= ~BIT4;     // Set as input
+    P1REN |= BIT4;      // Enable resistor
+    P1OUT &= ~BIT4;     // Pull down resistor
+}
+
+/**
  * Inits TB0 as the timer for:
  * Heartbeat LED - 1 sec. on/off
  * LED_bar pattern switch rate - 1 sec. (default)
@@ -111,5 +126,6 @@ void init_gpio()
     init_bar_mode_button();
     init_bar_state_button();
     init_bar_color_button();
+    init_bar_reset_button();
     init_gpio_timers();
 }

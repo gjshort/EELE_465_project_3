@@ -32,6 +32,11 @@ int main(void)
             P3OUT |= BIT2;
             P3OUT &= ~BIT3;
         }
+        if((P1IN & BIT4) != 0)
+        {
+            P3OUT &= ~BIT2;
+            P3OUT &= ~BIT3;
+        }
 
     }
 }
