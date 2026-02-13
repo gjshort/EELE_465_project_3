@@ -157,6 +157,13 @@ void led_bar_set_cathode(volatile LED_BAR *led_bar)
     }
 }
 
+/**
+ * Directly updates the segment data
+ * @param led_bar - main's instance of the LED bar
+ * @param seg0_data - data to be displayed on segment 0 (lower nibble)
+ * @param seg1_data - data to be displayed on segment 1 (lower nibble)
+ * @param seg2_data - data to be displayed on segment 2 (lower nibble)
+ */
 void led_bar_update_anode_data(volatile LED_BAR *led_bar, uint8_t seg0_data,
                                uint8_t seg1_data, uint8_t seg2_data)
 {

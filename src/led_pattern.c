@@ -41,7 +41,7 @@ void init_led_pattern_timer()
  * Depending on the current pattern specified in led_bar_pattern,
  * the pattern state will be advanced.
  */
-void led_bar_change_pat_state(volatile LED_PATTERN *led_bar_pattern)
+void led_pat_change_pattern_state(volatile LED_PATTERN *led_bar_pattern)
 {
     switch(led_bar_pattern->pattern_num)
     {
@@ -114,7 +114,7 @@ void led_bar_change_pat_state(volatile LED_PATTERN *led_bar_pattern)
  * on the led bar.
  * @param led_bar_pattern - main's instance of an LED pattern struct
  */
-void led_bar_change_pattern(volatile LED_PATTERN* led_bar_pattern)
+void led_pat_change_pattern(volatile LED_PATTERN* led_bar_pattern)
 {
     if(led_bar_pattern->pattern_num >= 5)
     {

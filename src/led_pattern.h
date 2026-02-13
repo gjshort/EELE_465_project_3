@@ -18,7 +18,7 @@ typedef struct LED_PATTERN
 } LED_PATTERN;
 
 void init_led_pattern_timer();
-void led_bar_change_pat_state(volatile LED_PATTERN*);
-void led_bar_change_pattern(volatile LED_PATTERN*);
+void led_pat_change_pattern_state(volatile LED_PATTERN*);
+void led_pat_change_pattern(volatile LED_PATTERN*);
 
 #endif

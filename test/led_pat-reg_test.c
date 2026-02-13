@@ -85,7 +85,7 @@ int main(void)
         {
             if(led_bar_mode == PAT_MODE)
             {
-                led_bar_change_pattern(&led_bar_pattern);
+                led_pat_change_pattern(&led_bar_pattern);
             }
             else if(led_bar_mode == REG_MODE)
             {
@@ -124,7 +124,7 @@ int main(void)
         // Change pattern state and update LED bar segment data
         if(update_led_bar_pat_state == true)
         {
-            led_bar_change_pat_state(&led_bar_pattern);
+            led_pat_change_pattern_state(&led_bar_pattern);
             led_bar_pat_to_anodes(&led_bar_pattern, &led_bar);
             update_led_bar_pat_state = false;
         }

@@ -30,6 +30,11 @@ void led_bar_pat_to_anodes(volatile LED_PATTERN *led_bar_pattern, volatile LED_B
     led_bar->seg_data[2] = (uint8_t)(led_bar_pattern->pattern);
 }
 
+/**
+ * Advances the time register to be displayed
+ * on the LED bar.
+ * @param time - main's container of time data and reg. pointer
+ */
 void led_time_change_register(volatile LED_TIME *time)
 {
     if(time->reg_num >= 5)
@@ -42,9 +47,18 @@ void led_time_change_register(volatile LED_TIME *time)
     }
 }
 
+/**
+ * Writes a time register to the LED bar anodes
+ * @param led_bar - main's instance of the LED bar
+ * @param time - main's container of time data and reg. pointer
+ *
+ * Takes the data in the field pointed to by reg_num and
+ * packs it into the LED bar segment data.
+ */
 void led_time_to_anodes(volatile LED_BAR *led_bar, volatile LED_TIME *time)
 {
     uint8_t seg1_data = 0, seg2_data = 0;
+    // Pull proper field
     switch(time->reg_num)
     {
     case 0:
