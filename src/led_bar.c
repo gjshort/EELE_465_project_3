@@ -157,3 +157,10 @@ void led_bar_set_cathode(volatile LED_BAR *led_bar)
     }
 }
 
+void led_bar_update_anode_data(volatile LED_BAR *led_bar, uint8_t seg0_data,
+                               uint8_t seg1_data, uint8_t seg2_data)
+{
+    led_bar->seg_data[0] = seg0_data;
+    led_bar->seg_data[1] = seg1_data;
+    led_bar->seg_data[2] = seg2_data;
+}

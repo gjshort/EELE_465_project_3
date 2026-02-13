@@ -2,6 +2,8 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "utils.h"
+#include "led_bar.h"
+#include "led_pattern.h"
 
 const uint16_t TB1_1_SEC  = 50000;
 
@@ -26,4 +28,48 @@ void led_bar_pat_to_anodes(volatile LED_PATTERN *led_bar_pattern, volatile LED_B
     led_bar->seg_data[0] = (uint8_t)(led_bar_pattern->pattern >> 8);
     led_bar->seg_data[1] = (uint8_t)(led_bar_pattern->pattern >> 4);
     led_bar->seg_data[2] = (uint8_t)(led_bar_pattern->pattern);
+}
+
+void led_time_change_register(volatile LED_TIME *time)
+{
+    if(time->reg_num >= 5)
+    {
+        time->reg_num = 0;
+    }
+    else
+    {
+        time->reg_num++;
+    }
+}
+
+void led_time_to_anodes(volatile LED_BAR *led_bar, volatile LED_TIME *time)
+{
+    uint8_t seg1_data = 0, seg2_data = 0;
+    switch(time->reg_num)
+    {
+    case 0:
+        seg1_data = time->seconds;
+        break;
+    case 1:
+        seg1_data = time->minutes;
+        break;
+    case 2:
+        seg1_data = time->hours;
+        break;
+    case 3:
+        seg1_data = time->date;
+        break;
+    case 4:
+        seg1_data = time->month;
+        break;
+    case 5:
+        seg1_data = time->year;
+        break;
+    default:
+        seg1_data = 0;
+    }
+    seg2_data = (seg1_data & 0x0F);         // Strip lower 4 bits
+    seg1_data = (seg1_data & 0xF0) >> 4;    // Strip upper 4 bits
+
+    led_bar_update_anode_data(led_bar, 0, seg1_data, seg2_data);
 }

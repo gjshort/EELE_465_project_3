@@ -2,6 +2,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "led_bar.h"
+#include "led_pattern.h"
 #include "gpio.h"
 #include "utils.h"
 
@@ -11,19 +12,7 @@
 volatile bool change_led_bar_seg = false;
 volatile bool update_led_bar_pat_state = false;
 
-//-------------
-// Temporary time struct
-typedef struct TIME
-{
-    uint8_t seconds;
-    uint8_t minutes;
-    uint8_t hours;
-    uint8_t date;
-    uint8_t month;
-    uint8_t year;
-} TIME;
-TIME time = {0x19, 0x21, 0x14, 0x30, 0x06, 0x26};
-// -----------
+LED_TIME time = {0x19, 0x21, 0x14, 0x30, 0x06, 0x26, 0x00};
 
 int main(void)
 {
@@ -72,10 +61,12 @@ int main(void)
 
                 update_led_bar_pat_state = false;   // Ensure anodes don't get overwritten
                 TB0CCTL0 &= ~CCIE;                  // Disable pattern state timer IRQ      
+                led_time_to_anodes(&led_bar, &time);
             }
             else if(led_bar_mode == REG_MODE)
             {
                 led_bar_mode = PAT_MODE;
+                time.reg_num = 0;
                 TB0CCTL0 |= CCIE;       // Restart pattern state timer IRQ
             }
             int i;
@@ -98,7 +89,8 @@ int main(void)
             }
             else if(led_bar_mode == REG_MODE)
             {
-
+                led_time_change_register(&time);
+                led_time_to_anodes(&led_bar, &time);
             }
             int i;
             for (i = 5000; i > 0; i--) {}
