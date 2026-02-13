@@ -30,7 +30,7 @@ typedef struct LED_TIME
 
 void led_bar_pat_to_anodes(volatile LED_PATTERN*, volatile LED_BAR*);
 void led_time_change_register(volatile LED_TIME*);
-void led_time_to_anodes(volatile LED_BAR *led_bar, volatile LED_TIME *time);
+void led_time_to_anodes(volatile LED_BAR*, volatile LED_TIME*);
 
 
 #endif

@@ -53,21 +53,20 @@ int main(void)
             if(led_bar_mode == PAT_MODE)
             {
                 led_bar_mode = REG_MODE;
-                // Reset pattern to default state for 
-                // when we switch back
-                led_bar_pattern.pattern_num = 0;
-                led_bar_pattern.pattern_dir = 0;
-                led_bar_pattern.pattern = 0x0AAA;
-
-                update_led_bar_pat_state = false;   // Ensure anodes don't get overwritten
-                TB0CCTL0 &= ~CCIE;                  // Disable pattern state timer IRQ      
-                led_time_to_anodes(&led_bar, &time);
+                P3OUT |= BIT3;  // Set status LED
+                time.reg_num = 0;
+                update_led_bar_pat_state = false;       // Ensure anodes don't get overwritten
+                TB0CCTL0 &= ~CCIE;                      // Disable pattern state timer IRQ      
+                led_time_to_anodes(&led_bar, &time);    // Put reg. 0 on LED bar 
             }
             else if(led_bar_mode == REG_MODE)
             {
                 led_bar_mode = PAT_MODE;
-                time.reg_num = 0;
-                TB0CCTL0 |= CCIE;       // Restart pattern state timer IRQ
+                P3OUT &= ~BIT3;  // Clear status LED
+                // Return to pattern 0
+                led_bar_pattern.pattern_num = 5;
+                led_pat_change_pattern(&led_bar_pattern);
+                TB0CCTL0 |= CCIE;                   // Restart pattern state timer IRQ
             }
             int i;
             for (i = 5000; i > 0; i--) {}
@@ -101,6 +100,17 @@ int main(void)
             is_pattern_change_button_low = true;
             int i;
             for (i = 5000; i > 0; i--) {}
+        }
+
+        // Reset LED bar system to display Pattern 0
+        if((P1IN & BIT4) != 0)
+        {
+            led_bar_mode = PAT_MODE;
+            P3OUT &= ~BIT3;  // Clear status LED
+            // Go to pattern 0
+            led_bar_pattern.pattern_num = 5;
+            led_pat_change_pattern(&led_bar_pattern);
+            TB0CCTL0 |= CCIE;     // Restart pattern state timer IRQ
         }
 
         // Activate the next LED bar segment
