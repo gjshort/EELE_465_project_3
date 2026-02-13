@@ -1,10 +1,6 @@
 #ifndef GPIO_H
 #define GPIO_H
 
-#include <stdint.h>
-
-extern const uint16_t TB1_1_SEC;
-
 // P3.2 = Heartbeat LED
 // P3.3 = LED_Bar status LED
 // P3.5 = LED_Bar mode change button

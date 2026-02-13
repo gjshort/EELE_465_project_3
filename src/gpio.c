@@ -1,7 +1,6 @@
 #include <msp430fr2153.h>
 #include "gpio.h"
-
-const uint16_t TB1_1_SEC  = 50000;
+#include "utils.h"
 
 /**
  * Inits P3.2 as a GPIO output
