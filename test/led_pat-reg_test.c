@@ -85,6 +85,7 @@ int main(void)
             if(led_bar_mode == PAT_MODE)
             {
                 led_pat_change_pattern(&led_bar_pattern);
+                led_bar_pat_to_anodes(&led_bar_pattern, &led_bar);
             }
             else if(led_bar_mode == REG_MODE)
             {
