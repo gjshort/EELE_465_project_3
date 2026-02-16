@@ -42,6 +42,7 @@ int main(void)
 
     bool is_pattern_change_button_low = true;
     bool is_mode_change_button_low = true;
+    bool is_color_change_button_low = true;
 
 
     while(true)
@@ -72,7 +73,7 @@ int main(void)
             for (i = 5000; i > 0; i--) {}
             is_mode_change_button_low = false;
         }
-        if((P3IN & BIT5) == 0 && is_mode_change_button_low == false)
+        else if((P3IN & BIT5) == 0 && is_mode_change_button_low == false)
         {
             is_mode_change_button_low = true;
             int i;
@@ -96,7 +97,7 @@ int main(void)
             for (i = 5000; i > 0; i--) {}
             is_pattern_change_button_low = false;
         }
-        if((P3IN & BIT6) == 0 && is_pattern_change_button_low == false)
+        else if((P3IN & BIT6) == 0 && is_pattern_change_button_low == false)
         {
             is_pattern_change_button_low = true;
             int i;
@@ -112,6 +113,21 @@ int main(void)
             led_bar_pattern.pattern_num = 5;
             led_pat_change_pattern(&led_bar_pattern);
             TB0CCTL0 |= CCIE;     // Restart pattern state timer IRQ
+        }
+
+        // Change LED bar color
+        if((P3IN & BIT7) != 0 && is_color_change_button_low == true)
+        {
+            led_bar_change_color(&led_bar);
+            int i;
+            for (i = 5000; i > 0; i--) {}
+            is_color_change_button_low = false;
+        }
+        else if((P3IN & BIT7) == 0 && is_color_change_button_low == false)
+        {
+            is_color_change_button_low = true;
+            int i;
+            for (i = 5000; i > 0; i--) {}
         }
 
         // Activate the next LED bar segment

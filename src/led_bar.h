@@ -27,5 +27,6 @@ void led_bar_clear_anodes();
 void led_bar_write_anodes(volatile LED_BAR*);
 void led_bar_set_cathode(volatile LED_BAR*);
 void led_bar_update_anode_data(volatile LED_BAR*, uint8_t, uint8_t, uint8_t);
+void led_bar_change_color(volatile LED_BAR*);
 
 #endif

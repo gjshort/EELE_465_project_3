@@ -171,3 +171,20 @@ void led_bar_update_anode_data(volatile LED_BAR *led_bar, uint8_t seg0_data,
     led_bar->seg_data[1] = seg1_data;
     led_bar->seg_data[2] = seg2_data;
 }
+
+void led_bar_change_color(volatile LED_BAR *led_bar)
+{
+    if(led_bar->red == true && led_bar->green == false) // Is red
+    {
+        led_bar->green = true;  // Change to yellow
+    }
+    else if(led_bar->red == true && led_bar->green == true) // Is yellow
+    {
+        led_bar->red = false;   // Change to green
+    }
+    else    // Is green
+    {
+        led_bar->red = true;    // Change to red
+        led_bar->green = false;
+    }
+}
