@@ -4,6 +4,7 @@
 #include "led_bar.h"
 #include "gpio.h"
 
+
 volatile LED_BAR led_bar = {.red = true, .green = false, 
                             .seg_data = {0b1100, 0b0110, 0b0011}, 
                             .seg_ptr = 0};

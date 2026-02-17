@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include "led_bar.h"
 #include "gpio.h"
+#include "utils.h"
+#include "led_pattern.h"
 
 volatile LED_BAR led_bar = {.red = true, .green = false, 
                             .seg_data = {0}, 
@@ -22,8 +24,8 @@ int main(void)
     WDTCTL = WDTPW | WDTHOLD;
 
     init_gpio();
-
     init_led_bar();
+    init_led_pattern_timer();
 
     // Disable low-power mode
     PM5CTL0 &= ~LOCKLPM5;
@@ -35,7 +37,7 @@ int main(void)
         
         if((P3IN & BIT5) != 0 && is_pattern_change_button_low == true)  // Change pattern number
         {
-            led_bar_change_pattern(&led_bar_pattern);
+            led_pat_change_pattern(&led_bar_pattern);
             int i;
             for (i = 5000; i > 0; i--) {}
             is_pattern_change_button_low = false;
@@ -67,7 +69,7 @@ int main(void)
         if(update_led_bar_pat_state == true)
         {
             // Change pattern state and update LED bar segment data
-            led_bar_change_pat_state(&led_bar_pattern);
+            led_pat_change_pattern_state(&led_bar_pattern);
             led_bar_pat_to_anodes(&led_bar_pattern, &led_bar);
             update_led_bar_pat_state = false;
         }

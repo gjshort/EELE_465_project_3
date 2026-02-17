@@ -172,6 +172,12 @@ void led_bar_update_anode_data(volatile LED_BAR *led_bar, uint8_t seg0_data,
     led_bar->seg_data[2] = seg2_data;
 }
 
+/**
+ * Cycles through the LED bar's colors
+ * @param led_bar - main's instance of and LED bar struct
+ *
+ *  --> Red -> Yellow -> Green --^
+ */
 void led_bar_change_color(volatile LED_BAR *led_bar)
 {
     if(led_bar->red == true && led_bar->green == false) // Is red
