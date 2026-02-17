@@ -100,7 +100,7 @@
                         </tool>
                     </fileInfo>
                     <sourceEntries>
-                        <entry excluding="test/WritetoRTC.c|src/i2cRTC.c|test/uARTtest.c|src/main.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                        <entry excluding="src/i2cRTC.c|test/uART_I2C_test.c|test/led_patterns_test.c|test/led_pat-reg_test.c|test/led_bar_test.c|test/gpio_test.c|test/WritetoRTC.c|test/uARTtest.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
                     </sourceEntries>
                 </configuration>
             </storageModule>
