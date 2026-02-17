@@ -39,6 +39,8 @@ typedef struct {
     uint8_t date;           // 1-31
     uint8_t month;          // 1-12
     uint8_t year;           // 00-99
+    char WriteBuffr[8];     // register pointer + 7 data bytes to store init. time
+    char ReadBuffr[7];
 
 } MCP7940N_time;
 
@@ -46,8 +48,13 @@ typedef struct {
 
     // char arrays needed for interfacing with the serial console
     char TimeSetSerial[8];
-    char GetTimeSerial[7];
+    char GetTimeSerial[19];
     char WhatTimeIsIt[26];
+
+    char RTCdontWorkMsgOne[47];
+    char RTCdontWorkMsgTwo[47];
+    char RTCdontWorkMsgThree[53];
+    char RTCdontWorkMsgFour[65];
 
     unsigned int position;
 
@@ -57,3 +64,5 @@ typedef struct {
     int l;
 
 } Serial;
+
+extern Serial s;

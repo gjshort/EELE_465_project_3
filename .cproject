@@ -87,9 +87,9 @@
                             </tool>
                         </toolChain>
                     </folderInfo>
-                    <fileInfo id="com.ti.ccstudio.buildDefinitions.MSP430.Debug.1935817460.test/RTC_I2C_test.c" name="RTC_I2C_test.c" rcbsApplicability="disable" resourcePath="test/RTC_I2C_test.c" toolsToInvoke="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554.1143022446">
-                        <tool id="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554.1143022446" name="MSP430 Compiler" superClass="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554">
-                            <option id="com.ti.ccstudio.buildDefinitions.MSP430_21.6.compilerID.OPT_LEVEL.1511779422" superClass="com.ti.ccstudio.buildDefinitions.MSP430_21.6.compilerID.OPT_LEVEL" value="com.ti.ccstudio.buildDefinitions.MSP430_21.6.compilerID.OPT_LEVEL.off" valueType="enumerated"/>
+                    <fileInfo id="com.ti.ccstudio.buildDefinitions.MSP430.Debug.1935817460.test/WritetoRTC.c" name="WritetoRTC.c" rcbsApplicability="disable" resourcePath="test/WritetoRTC.c" toolsToInvoke="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554.73080922">
+                        <tool id="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554.73080922" name="MSP430 Compiler" superClass="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554">
+                            <option id="com.ti.ccstudio.buildDefinitions.MSP430_21.6.compilerID.OPT_LEVEL.1523080661" superClass="com.ti.ccstudio.buildDefinitions.MSP430_21.6.compilerID.OPT_LEVEL" value="com.ti.ccstudio.buildDefinitions.MSP430_21.6.compilerID.OPT_LEVEL.0" valueType="enumerated"/>
                         </tool>
                     </fileInfo>
                     <fileInfo id="com.ti.ccstudio.buildDefinitions.MSP430.Debug.1935817460.src/i2cRTC.c" name="i2cRTC.c" rcbsApplicability="disable" resourcePath="src/i2cRTC.c" toolsToInvoke="com.ti.ccstudio.buildDefinitions.MSP430_21.6.exe.compilerDebug.1156708554.1623996567">
@@ -98,7 +98,7 @@
                         </tool>
                     </fileInfo>
                     <sourceEntries>
-                        <entry excluding="src/i2cRTC.c|test/uARTtest.c|test/uART_TxRx_test.c|test/RTC_I2C_test.c|src/main.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
+                        <entry excluding="test/WritetoRTC.c|src/i2cRTC.c|test/uARTtest.c|src/main.c" flags="VALUE_WORKSPACE_PATH|RESOLVED" kind="sourcePath" name=""/>
                     </sourceEntries>
                 </configuration>
             </storageModule>
