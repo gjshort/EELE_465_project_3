@@ -1,0 +1,9 @@
+Timers:
+- TB0: Designed for 1 sec. to be cut down to 0.25, 0.5, 0.75 for the various LED pattern lengths.
+	- CCR0 for LED pattern period
+- TB1: 1 sec. for heartbeat LED
+	- CCR0 for heartbeat LED
+
+LED Bar:
+- 12 bits for a full display
+- Broken into three nibbles that are cycled through
